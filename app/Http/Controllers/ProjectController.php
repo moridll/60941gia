@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Illuminate\Support\Facades\Gate;
 
 class ProjectController extends Controller
 {
@@ -24,5 +25,20 @@ class ProjectController extends Controller
         $project->load(['owner', 'sprints']);
 
         return view('projects.show', compact('project'));
+    }
+
+    /**
+     * Удаление проекта (только admin и product owner — Gate manage-projects).
+     */
+    public function destroy(Project $project)
+    {
+        if (! Gate::allows('manage-projects')) {
+            return redirect()->route('error')
+                ->with('error', 'У вас нет прав на удаление проектов.');
+        }
+
+        $project->delete();
+
+        return redirect()->route('projects.index')->with('success', 'Проект удалён.');
     }
 }

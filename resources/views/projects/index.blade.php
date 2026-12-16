@@ -4,6 +4,14 @@
 
 @section('content')
     <h1>Проекты</h1>
+
+    @if (session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
+    @if (session('error'))
+        <p><strong>{{ session('error') }}</strong></p>
+    @endif
+
     <p>Всего: {{ $projects->count() }}</p>
 
     @if ($projects->isEmpty())
@@ -23,7 +31,10 @@
                     <td>{{ $project->name }}</td>
                     <td>{{ $project->description }}</td>
                     <td>{{ $project->owner?->name ?? '-' }}</td>
-                    <td><a href="/projects/{{ $project->id }}">показать</a></td>
+                    <td>
+                        <a href="/projects/{{ $project->id }}">показать</a> |
+                        <a href="/projects/destroy/{{ $project->id }}" onclick="return confirm('Удалить проект?')">Удалить</a>
+                    </td>
                 </tr>
             @endforeach
         </table>

@@ -36,6 +36,11 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
             'role' => 'user',
         ]);
+        User::firstOrCreate(['email' => 'admin@example.com'], [
+            'name' => 'Admin',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+        ]);
 
         // Чистим данные предметной области (дети раньше родителей)
         Comment::query()->delete();

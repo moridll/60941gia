@@ -9,6 +9,7 @@ use App\Models\TaskStatus;
 use App\Models\TaskType;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TaskController extends Controller
 {
@@ -95,10 +96,15 @@ class TaskController extends Controller
     }
 
     /**
-     * Удаление задачи.
+     * Удаление задачи (только для администратора — Gate delete-task).
      */
     public function destroy(Task $task)
     {
+        if (! Gate::allows('delete-task')) {
+            return redirect()->route('error')
+                ->with('error', 'У вас нет прав на удаление задач.');
+        }
+
         $task->delete();
 
         return redirect()->route('tasks.index')->with('success', 'Задача удалена.');
