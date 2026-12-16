@@ -192,6 +192,51 @@ class DatabaseSeeder extends Seeder
             'story_points' => 3,
         ]);
 
+        // Ещё задачи (всего не менее 15 — для постраничного вывода)
+        $extraTitles = [
+            'Настроить CI/CD',
+            'Добавить юнит-тесты',
+            'Оптимизировать запросы к БД',
+            'Обновить зависимости',
+            'Добавить логирование ошибок',
+            'Настроить мониторинг',
+            'Доработать форму регистрации',
+            'Исправить валидацию email',
+            'Добавить страницу 404',
+            'Оптимизировать изображения',
+            'Настроить кэширование',
+            'Добавить sitemap.xml',
+            'Перевести интерфейс на английский',
+        ];
+
+        $statusList = collect($statuses)->values();
+        $typeList = collect($types)->values();
+
+        foreach ($extraTitles as $i => $title) {
+            if ($i % 3 === 0) {
+                // Проект Website Redesign
+                $project = $website;
+                $sprint = $i % 2 === 0 ? $sprint3 : null;
+            } else {
+                // Проект Mobile App
+                $project = $mobile;
+                $sprint = $i % 3 === 1 ? $sprint1 : $sprint2;
+            }
+
+            Task::create([
+                'project_id' => $project->id,
+                'sprint_id' => $sprint?->id,
+                'status_id' => $statusList[$i % $statusList->count()]->id,
+                'type_id' => $typeList[$i % $typeList->count()]->id,
+                'assignee_id' => [$ivan->id, $petya->id, null][$i % 3],
+                'creator_id' => $anna->id,
+                'title' => $title,
+                'description' => 'Задача для демонстрации постраничного вывода.',
+                'priority' => ($i % 4) + 1,
+                'story_points' => [1, 2, 3, 5][$i % 4],
+            ]);
+        }
+
         // Метки (многие-ко-многим)
         $t1->labels()->sync([$labels['frontend']->id, $labels['urgent']->id]);
         $t2->labels()->sync([$labels['backend']->id]);

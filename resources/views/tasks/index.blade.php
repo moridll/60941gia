@@ -38,5 +38,8 @@
                 </tr>
             @endforeach
         </table>
+
+        {{-- Элементы управления пагинацией --}}
+        {{ $tasks->links(null, ['perPage' => $perPage]) }}
     @endif
 @endsection

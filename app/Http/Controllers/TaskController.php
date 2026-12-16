@@ -13,13 +13,23 @@ use Illuminate\Http\Request;
 class TaskController extends Controller
 {
     /**
-     * Вывод всех задач.
+     * Вывод всех задач с постраничным выводом.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $tasks = Task::with(['project', 'sprint', 'status'])->orderBy('id')->get();
+        // Количество элементов на странице (из формы пагинации)
+        $perPage = (int) $request->input('perpage', 5);
+        if (! in_array($perPage, [5, 10, 15, 25], true)) {
+            $perPage = 5;
+        }
 
-        return view('tasks.index', compact('tasks'));
+        // withQueryString сохраняет perpage во всех ссылках пагинации
+        $tasks = Task::with(['project', 'sprint', 'status'])
+            ->orderBy('id')
+            ->paginate($perPage)
+            ->withQueryString();
+
+        return view('tasks.index', compact('tasks', 'perPage'));
     }
 
     /**
