@@ -3,40 +3,40 @@
 @section('title', 'Проекты')
 
 @section('content')
-    <h1>Проекты</h1>
+    <h1 class="h3 mb-3">Проекты</h1>
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
-    @if (session('error'))
-        <p><strong>{{ session('error') }}</strong></p>
-    @endif
-
-    <p>Всего: {{ $projects->count() }}</p>
+    <p class="text-muted">Всего: {{ $projects->count() }}</p>
 
     @if ($projects->isEmpty())
-        <p>Проектов пока нет.</p>
+        <div class="alert alert-info">Проектов пока нет.</div>
     @else
-        <table border="1">
-            <tr>
-                <th>ID</th>
-                <th>Название</th>
-                <th>Описание</th>
-                <th>Владелец</th>
-                <th></th>
-            </tr>
-            @foreach ($projects as $project)
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
                 <tr>
-                    <td>{{ $project->id }}</td>
-                    <td>{{ $project->name }}</td>
-                    <td>{{ $project->description }}</td>
-                    <td>{{ $project->owner?->name ?? '-' }}</td>
-                    <td>
-                        <a href="/projects/{{ $project->id }}">показать</a> |
-                        <a href="/projects/destroy/{{ $project->id }}" onclick="return confirm('Удалить проект?')">Удалить</a>
-                    </td>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Описание</th>
+                    <th>Владелец</th>
+                    <th></th>
                 </tr>
-            @endforeach
-        </table>
+                </thead>
+                <tbody>
+                @foreach ($projects as $project)
+                    <tr>
+                        <td>{{ $project->id }}</td>
+                        <td><a href="/projects/{{ $project->id }}">{{ $project->name }}</a></td>
+                        <td>{{ \Illuminate\Support\Str::limit($project->description, 60) }}</td>
+                        <td>{{ $project->owner?->name ?? '-' }}</td>
+                        <td class="text-end">
+                            <a href="/projects/{{ $project->id }}" class="btn btn-sm btn-secondary">Показать</a>
+                            <a href="/projects/destroy/{{ $project->id }}" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Удалить проект?')">Удалить</a>
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
     @endif
 @endsection

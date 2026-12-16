@@ -8,121 +8,160 @@
     @csrf
 
     @if ($errors->any())
-        <p><strong>Исправьте ошибки:</strong></p>
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        <hr>
+        <div class="alert alert-danger">
+            <strong>Исправьте ошибки:</strong>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
 
-    <p>
-        <label for="title">Заголовок:</label><br>
-        <input type="text" id="title" name="title" value="{{ old('title', $task?->title) }}">
-    </p>
+    <div class="mb-3">
+        <label for="title" class="form-label">Заголовок</label>
+        <input type="text" id="title" name="title" value="{{ old('title', $task?->title) }}"
+               class="form-control @error('title') is-invalid @enderror">
+        @error('title')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
 
-    <p>
-        <label for="description">Описание:</label><br>
-        <textarea id="description" name="description" rows="4">{{ old('description', $task?->description) }}</textarea>
-    </p>
+    <div class="mb-3">
+        <label for="description" class="form-label">Описание</label>
+        <textarea id="description" name="description" rows="3"
+                  class="form-control @error('description') is-invalid @enderror">{{ old('description', $task?->description) }}</textarea>
+        @error('description')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
 
-    <p>
-        <label for="project_id">Проект:</label><br>
-        <select id="project_id" name="project_id">
-            <option value="" disabled @selected(empty(old('project_id', $task?->project_id)))>— выберите проект —</option>
-            @foreach ($projects as $project)
-                <option value="{{ $project->id }}" @selected(old('project_id', $task?->project_id) == $project->id)>
-                    {{ $project->name }}
-                </option>
-            @endforeach
-        </select>
-    </p>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="project_id" class="form-label">Проект</label>
+            <select id="project_id" name="project_id" class="form-select @error('project_id') is-invalid @enderror">
+                <option value="" disabled @selected(empty(old('project_id', $task?->project_id)))>— выберите проект —</option>
+                @foreach ($projects as $project)
+                    <option value="{{ $project->id }}" @selected(old('project_id', $task?->project_id) == $project->id)>
+                        {{ $project->name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('project_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
 
-    <p>
-        <label for="sprint_id">Спринт:</label><br>
-        <select id="sprint_id" name="sprint_id">
-            <option value="" @selected(empty(old('sprint_id', $task?->sprint_id)))>— бэклог (без спринта) —</option>
-            @foreach ($sprints as $sprint)
-                <option value="{{ $sprint->id }}" data-project="{{ $sprint->project_id }}" @selected(old('sprint_id', $task?->sprint_id) == $sprint->id)>
-                    {{ $sprint->name }} ({{ $sprint->project?->name }})
-                </option>
-            @endforeach
-        </select>
-    </p>
+        <div class="col-md-6 mb-3">
+            <label for="sprint_id" class="form-label">Спринт</label>
+            <select id="sprint_id" name="sprint_id" class="form-select @error('sprint_id') is-invalid @enderror">
+                <option value="" @selected(empty(old('sprint_id', $task?->sprint_id)))>— бэклог (без спринта) —</option>
+                @foreach ($sprints as $sprint)
+                    <option value="{{ $sprint->id }}" data-project="{{ $sprint->project_id }}"
+                            @selected(old('sprint_id', $task?->sprint_id) == $sprint->id)>
+                        {{ $sprint->name }} ({{ $sprint->project?->name }})
+                    </option>
+                @endforeach
+            </select>
+            @error('sprint_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
 
-    <p>
-        <label for="status_id">Статус:</label><br>
-        <select id="status_id" name="status_id">
-            <option value="" disabled @selected(empty(old('status_id', $task?->status_id)))>— выберите статус —</option>
-            @foreach ($statuses as $status)
-                <option value="{{ $status->id }}" @selected(old('status_id', $task?->status_id) == $status->id)>
-                    {{ $status->name }}
-                </option>
-            @endforeach
-        </select>
-    </p>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="status_id" class="form-label">Статус</label>
+            <select id="status_id" name="status_id" class="form-select @error('status_id') is-invalid @enderror">
+                <option value="" disabled @selected(empty(old('status_id', $task?->status_id)))>— выберите статус —</option>
+                @foreach ($statuses as $status)
+                    <option value="{{ $status->id }}" @selected(old('status_id', $task?->status_id) == $status->id)>
+                        {{ $status->name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('status_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
 
-    <p>
-        <label for="type_id">Тип:</label><br>
-        <select id="type_id" name="type_id">
-            <option value="" disabled @selected(empty(old('type_id', $task?->type_id)))>— выберите тип —</option>
-            @foreach ($types as $type)
-                <option value="{{ $type->id }}" @selected(old('type_id', $task?->type_id) == $type->id)>
-                    {{ $type->name }}
-                </option>
-            @endforeach
-        </select>
-    </p>
+        <div class="col-md-6 mb-3">
+            <label for="type_id" class="form-label">Тип</label>
+            <select id="type_id" name="type_id" class="form-select @error('type_id') is-invalid @enderror">
+                <option value="" disabled @selected(empty(old('type_id', $task?->type_id)))>— выберите тип —</option>
+                @foreach ($types as $type)
+                    <option value="{{ $type->id }}" @selected(old('type_id', $task?->type_id) == $type->id)>
+                        {{ $type->name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('type_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
 
-    <p>
-        <label for="assignee_id">Исполнитель:</label><br>
-        <select id="assignee_id" name="assignee_id">
-            <option value="" @selected(empty(old('assignee_id', $task?->assignee_id)))>— не назначен —</option>
-            @foreach ($users as $user)
-                <option value="{{ $user->id }}" @selected(old('assignee_id', $task?->assignee_id) == $user->id)>
-                    {{ $user->name }}
-                </option>
-            @endforeach
-        </select>
-    </p>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="assignee_id" class="form-label">Исполнитель</label>
+            <select id="assignee_id" name="assignee_id" class="form-select @error('assignee_id') is-invalid @enderror">
+                <option value="" @selected(empty(old('assignee_id', $task?->assignee_id)))>— не назначен —</option>
+                @foreach ($users as $user)
+                    <option value="{{ $user->id }}" @selected(old('assignee_id', $task?->assignee_id) == $user->id)>
+                        {{ $user->name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('assignee_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
 
-    <p>
-        <label for="creator_id">Автор:</label><br>
-        <select id="creator_id" name="creator_id">
-            <option value="" @selected(empty(old('creator_id', $task?->creator_id)))>— не указан —</option>
-            @foreach ($users as $user)
-                <option value="{{ $user->id }}" @selected(old('creator_id', $task?->creator_id) == $user->id)>
-                    {{ $user->name }}
-                </option>
-            @endforeach
-        </select>
-    </p>
+        <div class="col-md-6 mb-3">
+            <label for="creator_id" class="form-label">Автор</label>
+            {{-- Поле заполняется автоматически и не редактируется --}}
+            <input type="text" id="creator_id" class="form-control" readonly
+                   value="{{ $task ? ($task->creator?->name ?? '—') : auth()->user()->name }}">
+        </div>
+    </div>
 
-    <p>
-        <label>Приоритет:</label><br>
+    <div class="mb-3">
+        <label class="form-label">Приоритет</label>
         @foreach ([1 => 'low', 2 => 'medium', 3 => 'high', 4 => 'critical'] as $value => $name)
-            <label>
-                <input type="radio" name="priority" value="{{ $value }}" @checked(old('priority', $task?->priority ?? 2) == $value)>
-                {{ $name }} ({{ $value }})
-            </label><br>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="priority" value="{{ $value }}"
+                       @checked(old('priority', $task?->priority ?? 2) == $value)>
+                <label class="form-check-label">{{ $name }} ({{ $value }})</label>
+            </div>
         @endforeach
-    </p>
+    </div>
 
-    <p>
-        <label for="story_points">Story points:</label><br>
-        <input type="number" id="story_points" name="story_points" step="0.5" min="0" value="{{ old('story_points', $task?->story_points) }}">
-    </p>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label for="story_points" class="form-label">Story points</label>
+            <input type="number" id="story_points" name="story_points" step="0.5" min="0"
+                   value="{{ old('story_points', $task?->story_points) }}"
+                   class="form-control @error('story_points') is-invalid @enderror">
+            @error('story_points')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
 
-    <p>
-        <label for="due_date">Дедлайн:</label><br>
-        <input type="date" id="due_date" name="due_date" value="{{ old('due_date', $task?->due_date?->format('Y-m-d')) }}">
-    </p>
+        <div class="col-md-4 mb-3">
+            <label for="due_date" class="form-label">Дедлайн</label>
+            <input type="date" id="due_date" name="due_date"
+                   value="{{ old('due_date', $task?->due_date?->format('Y-m-d')) }}"
+                   class="form-control @error('due_date') is-invalid @enderror">
+            @error('due_date')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
 
-    <p>
-        <button type="submit">Сохранить</button>
-        <a href="/tasks">Отмена</a>
-    </p>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="/tasks" class="btn btn-secondary">Отмена</a>
+    </div>
 </form>
 
 <script>

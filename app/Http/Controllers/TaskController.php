@@ -64,6 +64,9 @@ class TaskController extends Controller
     {
         $data = $request->validate($this->rules($request));
 
+        // Автор задаётся автоматически — текущий пользователь, из формы не берём
+        $data['creator_id'] = $request->user()->id;
+
         Task::create($data);
 
         return redirect()->route('tasks.index')->with('success', 'Задача создана.');
@@ -89,6 +92,9 @@ class TaskController extends Controller
     public function update(Request $request, Task $task)
     {
         $data = $request->validate($this->rules($request));
+
+        // Автор не меняется при редактировании
+        unset($data['creator_id']);
 
         $task->update($data);
 
@@ -137,7 +143,7 @@ class TaskController extends Controller
             'status_id' => ['required', 'integer', 'exists:task_statuses,id'],
             'type_id' => ['required', 'integer', 'exists:task_types,id'],
             'assignee_id' => ['nullable', 'integer', 'exists:users,id'],
-            'creator_id' => ['nullable', 'integer', 'exists:users,id'],
+            // creator_id не валидируется: автор заполняется автоматически (см. store/update)
             'priority' => ['required', 'integer', 'between:1,4'],
             'story_points' => ['nullable', 'numeric', 'min:0', 'max:9999.9'],
             'due_date' => ['nullable', 'date'],

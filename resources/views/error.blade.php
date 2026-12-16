@@ -3,7 +3,7 @@
 @section('title', 'Ошибка')
 
 @section('content')
-    <h1>Ошибка</h1>
-    <p>{{ session('error', 'Неизвестная ошибка.') }}</p>
-    <p><a href="/">На главную</a></p>
+    {{-- Сообщение об ошибке уже выведено общим блоком флэш-сессии в layouts/app.blade.php --}}
+    <h1 class="h4 mb-3">Ошибка</h1>
+    <a href="/" class="btn btn-secondary">На главную</a>
 @endsection
