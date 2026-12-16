@@ -7,7 +7,8 @@
 <body>
 <p>
     <a href="/projects">Проекты</a> |
-    <a href="/sprints">Спринты</a>
+    <a href="/sprints">Спринты</a> |
+    <a href="/tasks">Задачи</a>
 </p>
 <hr>
 @yield('content')

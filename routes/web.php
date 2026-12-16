@@ -22,5 +22,14 @@ Route::get('/sprints', [SprintController::class, 'index']);
 Route::get('/sprints/{sprint}', [SprintController::class, 'show'])->whereNumber('sprint');
 
 // Многие-ко-многим: Task <-> Label
+Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+
+// CRUD для задач (таблица tasks имеет внешние ключи)
+Route::get('/tasks/create', [TaskController::class, 'create']);
+Route::post('/tasks', [TaskController::class, 'store']);
+Route::get('/tasks/edit/{task}', [TaskController::class, 'edit'])->whereNumber('task');
+Route::post('/tasks/update/{task}', [TaskController::class, 'update'])->whereNumber('task');
+Route::get('/tasks/destroy/{task}', [TaskController::class, 'destroy'])->whereNumber('task');
+
 Route::get('/tasks/{task}', [TaskController::class, 'show'])->whereNumber('task');
 Route::get('/labels/{label}', [LabelController::class, 'show'])->whereNumber('label');
